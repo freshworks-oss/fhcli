@@ -1,8 +1,8 @@
 github.com/creack/pty v1.1.9/go.mod h1:oKZEueFk5CKHvIhNR5MUki03XCEU+Q6VDXinZuGJ33E=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/firehydrant/firehydrant-go-sdk v1.8.5 h1:nwkIDOz599W6NHXwcM1dm3yRQ+7Sdul+gDIv55Q4jXA=
-github.com/firehydrant/firehydrant-go-sdk v1.8.5/go.mod h1:t1kMbRzhA0F2ULLTfv2lNg1RS5JIKbMpXsT9nwq5a2Q=
+github.com/firehydrant/firehydrant-go-sdk v1.9.0 h1:e7xtkNtGGkY7rTjtuKmJtzXccA9vGU4jGuopbTzGCKE=
+github.com/firehydrant/firehydrant-go-sdk v1.9.0/go.mod h1:vj3RYARbtsIMgPDRyyCXBDBqm5FetEAw68OeDN6Amjs=
 github.com/kr/pretty v0.2.1/go.mod h1:ipq/a2n7PKx3OHsz4KJII5eveXtPO4qwEXGdVfWzfnI=
 github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
 github.com/kr/pretty v0.3.1/go.mod h1:hoEshYVHaxMs3cyo3Yncou5ZscifuDolrwPKZanG3xk=
