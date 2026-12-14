@@ -4,6 +4,10 @@ This project follows [Semantic Versioning](https://semver.org/). Before 1.0, a m
 
 ## [Unreleased]
 
+### Changed
+
+- **Go 1.26.10 to build from source.** firehydrant-go-sdk 1.9.0 requires it. Release binaries are unaffected.
+
 ## [0.1.0]
 
 The first release since v0.0.15 (August 2025). fhcli grows from a change-event submitter into a general FireHydrant CLI for people and AI agents. Change-event usage from CI is backwards compatible.
