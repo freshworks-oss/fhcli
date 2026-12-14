@@ -597,10 +597,9 @@ func TestIncidentsCommandsResolveIncidentNumbers(t *testing.T) {
 	}
 }
 
-// SDK 1.9.0 always sends a resolve body, with null placeholders for the
-// status page and impact arrays. The API only acts on the nested
-// status_pages/impact keys, so the CLI must not send those unless asked, or a
-// plain resolve could post to status pages or replace the incident's impacts.
+// The API only acts on the nested status_pages/impact keys of a resolve body,
+// so the CLI must not send those unless asked, or a plain resolve could post
+// to status pages or replace the incident's impacts.
 func TestIncidentsResolveCmdBody(t *testing.T) {
 	for _, tc := range []struct {
 		name          string
