@@ -597,6 +597,48 @@ func TestIncidentsCommandsResolveIncidentNumbers(t *testing.T) {
 	}
 }
 
+// The API only acts on the nested status_pages/impact keys of a resolve body,
+// so the CLI must not send those unless asked, or a plain resolve could post
+// to status pages or replace the incident's impacts.
+func TestIncidentsResolveCmdBody(t *testing.T) {
+	for _, tc := range []struct {
+		name          string
+		args          []string
+		wantMilestone any
+	}{
+		{"no milestone", nil, nil},
+		{"milestone", []string{"--milestone", "postmortem_started"}, "postmortem_started"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var body map[string]any
+			ts := newTestServer(t, map[string]http.HandlerFunc{
+				"PUT /v1/incidents/": func(w http.ResponseWriter, r *http.Request) {
+					if r.URL.Path != "/v1/incidents/inc-abc/resolve" {
+						http.NotFound(w, r)
+						return
+					}
+					json.NewDecoder(r.Body).Decode(&body)
+					jsonHandler(200, map[string]any{"id": "inc-abc"})(w, r)
+				},
+			})
+			defer ts.Close()
+
+			args := append([]string{"incidents", "resolve", "inc-abc"}, tc.args...)
+			if _, err := runCmd(t, ts.URL, args...); err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if got := body["milestone"]; got != tc.wantMilestone {
+				t.Errorf("milestone = %v, want %v", got, tc.wantMilestone)
+			}
+			for _, k := range []string{"status_pages", "impact", "notify_email_subscribers"} {
+				if v, ok := body[k]; ok {
+					t.Errorf("body sent %q = %v; resolve should leave it to the server", k, v)
+				}
+			}
+		})
+	}
+}
+
 func TestIncidentsChatCmd(t *testing.T) {
 	var receivedBody map[string]any
 

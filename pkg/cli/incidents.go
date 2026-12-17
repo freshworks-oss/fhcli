@@ -540,11 +540,9 @@ func incidentsResolveCmd(ctx context.Context, cmd *cli.Command) error {
 		return failCmd(cmd, err)
 	}
 
-	var reqBody *operations.ResolveIncidentRequestBody
+	var reqBody operations.ResolveIncidentRequestBody
 	if m := cmd.String("milestone"); m != "" {
-		reqBody = &operations.ResolveIncidentRequestBody{
-			Milestone: firehydrantgosdk.String(m),
-		}
+		reqBody.Milestone = firehydrantgosdk.String(m)
 	}
 
 	resp, err := client.Incidents.ResolveIncident(ctx, incidentID, reqBody)
