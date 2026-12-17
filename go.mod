@@ -5,7 +5,7 @@ go 1.26.10
 require (
 	github.com/firehydrant/firehydrant-go-sdk v1.9.0
 	github.com/urfave/cli/v3 v3.7.0
-	golang.org/x/oauth2 v0.34.0
+	golang.org/x/oauth2 v0.38.0
 	gopkg.in/yaml.v2 v2.4.0
 )
 
